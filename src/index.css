@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Kabale University Colors */
+  --color-ku-blue: #0066cc;
+  --color-ku-blue-light: #e6f2ff;
+  --color-ku-blue-dark: #004999;
+  --color-ku-yellow: #ffcc00;
+  --color-ku-yellow-light: #ffeb99;
+  --color-ku-yellow-dark: #cc9900;
+  --color-ku-green: #009b3a;
+  --color-ku-green-light: #99e6c3;
+  --color-ku-green-dark: #007a2e;
+  --color-ku-black: #000000;
+  --color-ku-white: #ffffff;
+
+  /* Color Aliases */
+  --color-primary: #0066cc;
+  --color-secondary: #ffcc00;
+  --color-accent: #009b3a;
+}
+
+@layer base {
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+  
+  body {
+    @apply antialiased text-slate-900 bg-slate-50 dark:text-slate-100 dark:bg-slate-950;
+    overscroll-behavior-y: none;
+  }
+
+  /* Kabale University brand accents */
+  ::selection {
+    background-color: #0066cc;
+    color: white;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #0066cc;
+  }
+}
+
+@layer components {
+  /* Kabale University Color Utility Classes */
+  .bg-ku-primary {
+    @apply bg-[#0066cc];
+  }
+
+  .bg-ku-secondary {
+    @apply bg-[#ffcc00];
+  }
+
+  .bg-ku-accent {
+    @apply bg-[#009b3a];
+  }
+
+  .text-ku-primary {
+    @apply text-[#0066cc];
+  }
+
+  .text-ku-secondary {
+    @apply text-[#ffcc00];
+  }
+
+  .text-ku-accent {
+    @apply text-[#009b3a];
+  }
+
+  .border-ku-primary {
+    @apply border-[#0066cc];
+  }
+
+  .border-ku-secondary {
+    @apply border-[#ffcc00];
+  }
+
+  .border-ku-accent {
+    @apply border-[#009b3a];
+  }
+
+  /* Buttons with Kabale Colors */
+  .btn-ku-primary {
+    @apply bg-[#0066cc] text-white hover:bg-[#004999] transition-colors;
+  }
+
+  .btn-ku-secondary {
+    @apply bg-[#ffcc00] text-black hover:bg-[#cc9900] transition-colors;
+  }
+
+  .btn-ku-accent {
+    @apply bg-[#009b3a] text-white hover:bg-[#007a2e] transition-colors;
+  }
+
+  /* Cards and Containers */
+  .card-ku-primary {
+    @apply bg-white border-l-4 border-[#0066cc] shadow-sm;
+  }
+
+  .card-ku-secondary {
+    @apply bg-white border-l-4 border-[#ffcc00] shadow-sm;
+  }
+
+  .card-ku-accent {
+    @apply bg-white border-l-4 border-[#009b3a] shadow-sm;
+  }
+
+  /* Glass effect with Kabale colors */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/30 shadow-sm dark:bg-slate-900/80 dark:border-white/10;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-[#0066cc] rounded-full;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
