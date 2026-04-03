@@ -25,10 +25,10 @@ export const getTravelAdvice = async (prompt: string): Promise<string> => {
             })
         });
 
+        if (!response.ok) return "I'm having trouble connecting to my AI brain right now. Please try again later!";
         const data = await response.json();
-        return data.choices[0].message.content;
+        return data.choices[0]?.message?.content || "I'm having trouble connecting to my AI brain right now. Please try again later!";
     } catch (error) {
-        console.error('OpenRouter AI Error:', error);
         return "I'm having trouble connecting to my AI brain right now. Please try again later!";
     }
 };
@@ -42,11 +42,10 @@ export const generateTransportImage = async (prompt: string): Promise<string | n
 
         // We fetch to "warm up" or verify the image generation, though the URL itself is usable.
         const response = await fetch(imageUrl);
-        if (!response.ok) throw new Error("Image generation failed");
+        if (!response.ok) return null;
 
         return imageUrl;
     } catch (error) {
-        console.error("Image Generation Error:", error);
         return null;
     }
 };
@@ -69,12 +68,11 @@ export const searchNearbyPlaces = async (query: string, lat?: number, lng?: numb
             places: mockPlaces
         };
     } catch (error) {
-        console.error('AI Place Search Error:', error);
         return { text: "I couldn't search for places right now.", places: [] };
     }
 };
 
-export const optimizeLogistics = async (data: any): Promise<string> => {
+export const optimizeLogistics = async (data: Record<string, unknown>): Promise<string> => {
     const prompt = `
     As a University Transport Logistics AI, analyze the following system data and provide a concise, professional optimization report.
     Highlight:

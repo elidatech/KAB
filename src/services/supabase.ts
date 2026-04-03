@@ -10,7 +10,6 @@ let supabaseClient: any = null;
 export const getSupabase = () => {
   if (!supabaseClient) {
     if (!supabaseUrl || !supabaseAnonKey) {
-      console.warn('Supabase credentials missing. Using local storage fallback.');
       return null;
     }
     supabaseClient = createClient(supabaseUrl, supabaseAnonKey);

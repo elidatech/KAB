@@ -20,12 +20,12 @@ export const getDistancesMatrix = async (start: [number, number], destinations: 
         const coords = [start, ...destinations].map(c => `${c[1]},${c[0]}`).join(';');
         const url = `https://router.project-osrm.org/table/v1/${travelMode}/${coords}?sources=0&annotations=distance`;
         const response = await fetch(url);
+        if (!response.ok) return destinations.map(() => 0);
         const data = await response.json();
 
         if (data.code !== 'Ok' || !data.distances) return destinations.map(() => 0);
         return data.distances[0].slice(1); // Remove distance to self (0)
     } catch (error) {
-        console.error('Matrix API Error:', error);
         return destinations.map(() => 0);
     }
 };
@@ -38,10 +38,10 @@ export const getRoute = async (start: [number, number], end: [number, number], t
         const modeMap = { driving: 'driving', walking: 'walking', cycling: 'cycling' };
         const url = `https://router.project-osrm.org/route/v1/${modeMap[travelMode]}/${start[1]},${start[0]};${end[1]},${end[0]}?overview=full&geometries=geojson&steps=true`;
         const response = await fetch(url);
+        if (!response.ok) return null;
         const data = await response.json();
 
         if (data.code !== 'Ok' || !data.routes || data.routes.length === 0) {
-            console.error('OSRM API Error:', data);
             return null;
         }
 
@@ -60,7 +60,6 @@ export const getRoute = async (start: [number, number], end: [number, number], t
             steps: steps
         };
     } catch (error) {
-        console.error('Map Service Error:', error);
         return null;
     }
 };

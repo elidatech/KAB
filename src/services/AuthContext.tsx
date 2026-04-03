@@ -19,9 +19,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     useEffect(() => {
         const supabase = getSupabase();
+        let authSubscription: any = null;
+        let profileSubscription: any = null;
+
         if (supabase) {
             // Listen to auth state changes
-            const { data: { subscription: authSubscription } } = supabase.auth.onAuthStateChange(async (event: string, session: any) => {
+            const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event: string, session: any) => {
                 if (event === 'SIGNED_IN' && session?.user) {
                     // Fetch profile from database
                     const profile = await getUserProfile(session.user.id);
@@ -47,12 +50,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 setIsLoading(false);
             });
 
+            authSubscription = subscription;
+
             // Check initial session
             const initialSession = getSession();
             if (initialSession) {
                 setUser(initialSession);
                 // Subscribe to profile changes for real-time updates
-                const profileSubscription = supabase
+                profileSubscription = supabase
                     .channel('profile_changes')
                     .on('postgres_changes', {
                         event: 'UPDATE',
@@ -72,21 +77,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                         localStorage.setItem('kuts_session', JSON.stringify(updatedUser));
                     })
                     .subscribe();
-
-                return () => {
-                    authSubscription.unsubscribe();
-                    profileSubscription.unsubscribe();
-                };
             }
             setIsLoading(false);
-
-            return () => authSubscription.unsubscribe();
         } else {
             // Fallback to localStorage
             const session = getSession();
             setUser(session);
             setIsLoading(false);
         }
+
+        return () => {
+            if (authSubscription) authSubscription.unsubscribe();
+            if (profileSubscription) profileSubscription.unsubscribe();
+        };
     }, []);
 
     const logout = useCallback(async () => {

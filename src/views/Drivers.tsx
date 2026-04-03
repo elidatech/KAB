@@ -52,7 +52,7 @@ const Drivers: React.FC = () => {
       setFormData({ name: '', licenseNumber: '', phoneNumber: '', rating: 4.5 });
       setShowRegisterModal(false);
     } catch (error) {
-      console.error('Failed to register driver:', error);
+      // Silently handle driver registration error
     } finally {
       setIsSubmitting(false);
     }

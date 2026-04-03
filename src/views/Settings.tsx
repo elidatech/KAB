@@ -75,7 +75,7 @@ const Settings: React.FC = () => {
           });
         }
       } catch (error) {
-        console.error('Failed to load user settings:', error);
+        // Silently handle settings load error
       } finally {
         setIsLoading(false);
       }
@@ -103,7 +103,6 @@ const Settings: React.FC = () => {
         setUploadMessage('Failed to upload profile picture');
       }
     } catch (error) {
-      console.error('Upload error:', error);
       setUploadMessage('Error uploading profile picture');
     } finally {
       setIsUploading(false);
@@ -159,7 +158,7 @@ const Settings: React.FC = () => {
               })
               .eq('id', user.id);
           } catch (error) {
-            console.error('Failed to update profile:', error);
+            // Silently handle profile update error
           }
         }
       }
@@ -176,7 +175,6 @@ const Settings: React.FC = () => {
         setSaveMessage('Failed to save settings');
       }
     } catch (error) {
-      console.error('Error saving settings:', error);
       setSaveMessage('Error saving settings');
     } finally {
       setIsSaving(false);

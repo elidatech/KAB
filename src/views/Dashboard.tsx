@@ -23,7 +23,6 @@ const Dashboard: React.FC<{ setActiveTab?: (tab: string) => void }> = ({ setActi
     try {
       await logout();
     } catch (error) {
-      console.error('Logout failed:', error);
       setIsLoggingOut(false);
     }
   };

@@ -5,8 +5,10 @@ import { kutsStore } from '../services/store';
 import { Schedule, UserRole } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { audioService } from '../services/audioService';
+import { useAuth } from '../services/AuthContext';
 
 const Booking: React.FC = () => {
+  const { user } = useAuth();
   const [selectedRoute, setSelectedRoute] = useState<string | null>(null);
   const [routeCategory, setRouteCategory] = useState<'ALL' | 'CAMPUS' | 'EXTENDED'>('ALL');
   const [pendingRoute, setPendingRoute] = useState<{ origin: string, destination: string } | null>(kutsStore.getPendingRoute());
@@ -48,8 +50,13 @@ const Booking: React.FC = () => {
   };
 
   const handleOpenSeatMap = (schedule: Schedule) => {
+    if (!user) {
+      setBookingError('Please sign in to book a seat.');
+      setTimeout(() => setBookingError(null), 4000);
+      return;
+    }
     // Check if user already has a booking for this schedule
-    const hasExisting = kutsStore.userHasBookingForSchedule('u1', schedule.id); // u1 is MOCK_USER
+    const hasExisting = kutsStore.userHasBookingForSchedule(user.id, schedule.id);
     if (hasExisting) {
       setExistingBooking(schedule.id);
       setTimeout(() => setExistingBooking(null), 4000);
@@ -61,16 +68,16 @@ const Booking: React.FC = () => {
   };
 
   const handleBook = async () => {
-    if (!activeBookingSchedule || selectedSeat === null) return;
+    if (!activeBookingSchedule || selectedSeat === null || !user) return;
 
     // Double-check for existing booking before creating new one
-    if (kutsStore.userHasBookingForSchedule('u1', activeBookingSchedule.id)) {
+    if (kutsStore.userHasBookingForSchedule(user.id, activeBookingSchedule.id)) {
       setBookingError('You already have a booking for this schedule. Please cancel it first.');
       setTimeout(() => setBookingError(null), 4000);
       return;
     }
 
-    const booking = await kutsStore.createBooking('u1', activeBookingSchedule.id); // u1 is MOCK_USER
+    const booking = await kutsStore.createBooking(user.id, activeBookingSchedule.id);
     if (booking) {
       setShowConfirmation(activeBookingSchedule.id);
       setActiveBookingSchedule(null);

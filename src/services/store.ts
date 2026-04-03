@@ -72,7 +72,7 @@ class Store {
 
       this.save();
     } catch (error) {
-      console.error('Supabase sync failed:', error);
+      // Silently handle sync error
     }
   }
 
@@ -118,7 +118,7 @@ class Store {
           .single();
 
         if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
-          console.error('Error fetching user settings:', error);
+          // Silently handle error
         }
 
         if (data) {
@@ -154,7 +154,7 @@ class Store {
           return settings;
         }
       } catch (error) {
-        console.error('Supabase user settings fetch failed:', error);
+        // Silently handle Supabase fetch error
       }
     }
 
@@ -213,7 +213,7 @@ class Store {
 
         return true;
       } catch (error) {
-        console.error('Error saving user settings to Supabase:', error);
+        // Silently handle Supabase save error
         // Still return true since it's saved locally
         return true;
       }
@@ -260,7 +260,6 @@ class Store {
         });
 
       if (error) {
-        console.error('Upload error:', error);
         return null;
       }
 
@@ -271,7 +270,6 @@ class Store {
 
       return publicUrl;
     } catch (error) {
-      console.error('Profile picture upload failed:', error);
       return null;
     }
   };
@@ -375,7 +373,6 @@ class Store {
     
     // Prevent double booking: check if user already has a booking for this schedule
     if (this.userHasBookingForSchedule(userId, scheduleId)) {
-      console.warn(`User ${userId} already has a booking for schedule ${scheduleId}`);
       return null;
     }
 
